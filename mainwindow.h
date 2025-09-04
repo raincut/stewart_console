@@ -45,6 +45,8 @@ typedef struct
     float roll;
     float yaw;
     float pitch;
+    unsigned int zeroVelocity=600;
+    unsigned int moveVelocity=20;
     unsigned int tail=0xaaaaaaaa;//AAAAAAAA
 }SEND_TO_PLC;
 
@@ -77,6 +79,9 @@ typedef struct
     float sensor3;
     unsigned int servoErr[6];
     float torque[6];//扭矩
+    float Fy;
+    float Nx;
+    float Nz;
     unsigned int tail=0x88888888;		//88888888
 }RECEIVE_FROM_PLC;
 
@@ -130,6 +135,9 @@ typedef struct
         for (int i=0;i<6;i++) {
             readData(stream,frame.torque[i]);
         }
+        stream>>frame.Fy;
+        stream>>frame.Nx;
+        stream>>frame.Nz;
         stream>>frame.tail;
         return frame;
     }

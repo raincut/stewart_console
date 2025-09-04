@@ -259,6 +259,31 @@ void MainWindow::readMsg()
         ui->l6->display(receive_from_plc.l6);
 
 
+        if(receive_from_plc.l1>920)
+            ui->l1->setStyleSheet("color:#DC143C");
+        else if(receive_from_plc.l1<665)
+            ui->l1->setStyleSheet("color:#DAA520");
+        if(receive_from_plc.l2>920)
+            ui->l2->setStyleSheet("color:#DC143C");
+        else if(receive_from_plc.l2<665)
+            ui->l2->setStyleSheet("color:#DAA520");
+        if(receive_from_plc.l3>920)
+            ui->l3->setStyleSheet("color:#DC143C");
+        else if(receive_from_plc.l3<665)
+            ui->l3->setStyleSheet("color:#DAA520");
+        if(receive_from_plc.l4>920)
+            ui->l4->setStyleSheet("color:#DC143C");
+        else if(receive_from_plc.l4<665)
+            ui->l4->setStyleSheet("color:#DAA520");
+        if(receive_from_plc.l5>920)
+            ui->l5->setStyleSheet("color:#DC143C");
+        else if(receive_from_plc.l5<665)
+            ui->l5->setStyleSheet("color:#DAA520");
+        if(receive_from_plc.l6>920)
+            ui->l6->setStyleSheet("color:#DC143C");
+        else if(receive_from_plc.l6<665)
+            ui->l6->setStyleSheet("color:#DAA520");
+
 
         float t1=receive_from_plc.torque[0]/16384*2.016/0.64*100;
         float t2=receive_from_plc.torque[1]/16384*2.016/0.64*100;
@@ -284,6 +309,10 @@ void MainWindow::readMsg()
         ui->f1->display(receive_from_plc.sensor1);
         ui->f2->display(receive_from_plc.sensor2);
         ui->f3->display(receive_from_plc.sensor3);
+
+        ui->fy->display(receive_from_plc.Fy);
+        ui->nx->display(receive_from_plc.Nx);
+        ui->nz->display(receive_from_plc.Nz);
 
 }
 
@@ -351,10 +380,10 @@ void MainWindow::on_pushButton_clicked()
 void MainWindow::on_input_clicked()
 {
     SEND_TO_PLC send_to_plc;
-    if(stop==true){
-        QMessageBox::information(NULL, "警告", "请点击“继续运动”按钮！", QMessageBox::Yes);
-        return;
-    }
+//    if(stop==true){
+//        QMessageBox::information(NULL, "警告", "请点击“继续运动”按钮！", QMessageBox::Yes);
+//        return;
+//    }
 
     QString mode;
 
@@ -534,6 +563,8 @@ QByteArray MainWindow::serializeFrame(SEND_TO_PLC frame)
     writeReal(stream,frame.roll);
     writeReal(stream,frame.yaw);
     writeReal(stream,frame.pitch);
+    writeReal(stream,frame.zeroVelocity);
+    writeReal(stream,frame.moveVelocity);
     stream<<frame.tail;
             //frame.max_v<<frame.max_omega<<frame.max_a<<frame.max_beta<<
     return data;
